@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">📄 License #{{ license.id }}</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="150">User ID:</th>
+                        <td><strong>{{ license.user_id }}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>Hardware ID:</th>
+                        <td><code>{{ license.hardware_id }}</code></td>
+                    </tr>
+                    <tr>
+                        <th>Serial Key:</th>
+                        <td><code class="fs-5">{{ license.serial }}</code></td>
+                    </tr>
+                    <tr>
+                        <th>Created:</th>
+                        <td>{{ license.created_at }}</td>
+                    </tr>
+                    <tr>
+                        <th>Suggested Expiry:</th>
+                        <td>{{ license.suggested_expires_at }}</td>
+                    </tr>
+                    <tr>
+                        <th>Status:</th>
+                        <td><span class="badge badge-{{ license.status }}">{{ license.status }}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Notes:</th>
+                        <td>{{ license.notes or '-' }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Copy for Email -->
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">📧 Copy for Email</h5>
+            </div>
+            <div class="card-body">
+                <div class="copy-box">Dear {{ license.user_id.split('@')[0] if '@' in license.user_id else license.user_id }},
+
+Thank you for choosing RTO Buddy!
+
+Your license details:
+- User ID: {{ license.user_id }}
+- Serial Key: {{ license.serial }}
+- Valid for: 1 year from activation (until {{ license.suggested_expires_at }})
+
+To activate:
+1. Open RTO Buddy
+2. Enter your User ID: {{ license.user_id }}
+3. Enter the Serial Key above
+4. Click "Activate License"
+
+For support: info@rtobuddy.in
+
+Regards,
+Vyke Retail Private Limited</div>
+                <button class="btn btn-outline-primary btn-sm mt-3" onclick="copyToClipboard()">
+                    📋 Copy to Clipboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Update Form -->
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">⚙️ Update License</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/license/{{ license.id }}/update">
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" name="status">
+                            <option value="generated" {{ 'selected' if license.status == 'generated' else '' }}>Generated</option>
+                            <option value="sent" {{ 'selected' if license.status == 'sent' else '' }}>Sent to Customer</option>
+                            <option value="activated" {{ 'selected' if license.status == 'activated' else '' }}>Activated</option>
+                            <option value="revoked" {{ 'selected' if license.status == 'revoked' else '' }}>Revoked</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" name="notes" rows="4">{{ license.notes }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Update</button>
+                </form>
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-outline-secondary w-100 mt-3">← Back to List</a>
+    </div>
+</div>
+
+<script>
+function copyToClipboard() {
+    const text = document.querySelector('.copy-box').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}
+

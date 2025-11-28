@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">✨ Generate New License</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">User ID / Email *</label>
+                        <input type="text" class="form-control" name="user_id" 
+                               placeholder="customer@example.com" required>
+                        <small class="text-muted">Customer's email or unique identifier</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Hardware ID *</label>
+                        <input type="text" class="form-control" name="hardware_id" 
+                               placeholder="86d3471f-51b9-48ab-..." required>
+                        <small class="text-muted">Customer provides this from the activation screen</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Notes (optional)</label>
+                        <textarea class="form-control" name="notes" rows="3" 
+                                  placeholder="Customer name, order number, etc."></textarea>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            🔑 Generate Serial Key
+                        </button>
+                        <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
